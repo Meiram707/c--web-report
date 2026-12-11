@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Структура программы на C#. Классы и объекты</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="nav">
+        ☰ Меню
+      </button>
+      <nav id="nav">
+        <a href="#s1">1. Структура</a>
+        <a href="#s2">2. Типы данных</a>
+        <a href="#s3">3. Операторы</a>
+        <a href="#s4">4. Классы и объекты</a>
+        <a href="#s5">5. Конструкторы, свойства, методы</a>
+        <a href="#s6">6. Практический пример</a>
+        <a href="#s7">7. Самопроверка</a>
+        <a href="#s8">8. Ответы</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Структура программы на C#. Классы и объекты</h1>
+        <p>
+          <b>Цель работы:</b> систематизировать знания о структуре программы на
+          C#, типах данных, переменных и операторах; закрепить понимание
+          классов, объектов, конструкторов, свойств и методов.
+        </p>
+        <div class="author">
+          <b>Автор:</b> Ержанов Мейрам<br />
+          <b>Группа:</b> 25-16<br />
+          <b>Вуз:</b> КазАТИУ им. С. Сейфуллина, Астана<br />
+          <b>Дисциплина:</b> ООП, самостоятельная работа
+        </div>
+      </section>
+
+      <section id="s1">
+        <h2>1. Структура программы на C#</h2>
+        <ul>
+          <li>
+            <code>using</code> подключает пространства имён, чтобы писать
+            <code>Console</code> вместо <code>System.Console</code>.
+          </li>
+          <li>
+            <code>namespace</code> группирует типы и избегает конфликтов имён.
+          </li>
+          <li><code>class</code> содержит данные и код программы.</li>
+          <li>
+            <code>Main</code> является точкой входа: с него начинается
+            выполнение.
+          </li>
+        </ul>
+        <pre><code>using System;
+
+namespace HelloApp
+{
+    class Program
+    {
+        static void Main()
+        {
+            Console.WriteLine("Привет, C#!");
+        }
+    }
+}</code></pre>
+        <p><b>Интерактив:</b> нажмите на элемент, чтобы увидеть пояснение.</p>
+        <div class="btns">
+          <button class="explain-btn" data-key="using">using</button>
+          <button class="explain-btn" data-key="namespace">namespace</button>
+          <button class="explain-btn" data-key="class">class Program</button>
+          <button class="explain-btn" data-key="main">
+            static void Main()
+          </button>
+          <button class="explain-btn" data-key="write">
+            Console.WriteLine
+          </button>
+        </div>
+        <div id="explain-box" class="note" aria-live="polite">
+          Выберите элемент кода.
+        </div>
+      </section>
+
+      <section id="s2">
+        <h2>2. Типы данных и переменные</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Тип</th>
+                <th>Назначение</th>
+                <th>Пример объявления</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>int</code></td>
+                <td>Целые числа (32 бита)</td>
+                <td><code>int count = 10;</code></td>
+              </tr>
+              <tr>
+                <td><code>double</code></td>
+                <td>Вещественные числа двойной точности</td>
+                <td><code>double speed = 3.75;</code></td>
+              </tr>
+              <tr>
+                <td><code>decimal</code></td>
+                <td>Точные десятичные числа, деньги</td>
+                <td><code>decimal price = 199.99m;</code></td>
+              </tr>
+              <tr>
+                <td><code>char</code></td>
+                <td>Один символ Unicode</td>
+                <td><code>char grade = 'A';</code></td>
+              </tr>
+              <tr>
+                <td><code>bool</code></td>
+                <td>Логическое значение true/false</td>
+                <td><code>bool isReady = true;</code></td>
+              </tr>
+              <tr>
+                <td><code>string</code></td>
+                <td>Строка текста</td>
+                <td><code>string name = "Мейрам";</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          C# статически типизирован: тип переменной известен на этапе
+          компиляции. Ключевое слово <code>var</code> лишь просит компилятор
+          вывести тип из значения.
+        </p>
+      </section>
+
+      <section id="s3">
+        <h2>3. Операторы</h2>
+        <pre><code>// Арифметические: + - * / %
+int a = 17, b = 5;
+int q = a / b;          // 3 (целочисленное деление)
+double d = 17.0 / 5;    // 3.4
+int r = a % b;          // 2
+
+// Сравнения: == != &lt; &gt; &lt;= &gt;=
+bool eq = (a == b);     // false
+bool gt = (a &gt; b);      // true
+
+// Логические: &amp;&amp; || !
+bool ok = (a &gt; 0) &amp;&amp; (b &gt; 0);   // true
+bool no = !ok;                     // false
+
+// Присваивания: = += -= *= /=
+int x = 10;
+x += 5;                 // x = 15
+x *= 2;                 // x = 30</code></pre>
+      </section>
+
+      <section id="s4">
+        <h2>4. Классы и объекты</h2>
+        <p>
+          <b>Класс</b> является описанием (чертежом): какие данные хранит тип и
+          что он умеет делать. <b>Объект</b> является конкретным экземпляром
+          класса в памяти со своими значениями. Из одного класса можно создать
+          много объектов. <b>Ссылка</b> является переменной, которая указывает
+          на объект.
+        </p>
+        <pre><code>Product laptop = new Product("Ноутбук", 450000m, 5);
+Product mouse  = new Product("Мышь", 7500m, 20);</code></pre>
+        <p>
+          Оператор <code>new</code> выделяет память под объект и вызывает
+          конструктор. <code>laptop</code> и <code>mouse</code> являются разными
+          объектами одного класса.
+        </p>
+      </section>
+
+      <section id="s5">
+        <h2>5. Конструкторы, свойства и методы</h2>
+        <ul>
+          <li>
+            <b>Конструктор</b> задаёт начальное состояние и отклоняет
+            некорректные данные.
+          </li>
+          <li>
+            <b>Свойство</b> даёт контролируемый доступ к данным (get/set) или
+            вычисляет значение.
+          </li>
+          <li><b>Метод</b> описывает поведение объекта.</li>
+        </ul>
+        <pre><code>public Product(string name, decimal price, int quantity)   // конструктор
+{
+    if (string.IsNullOrWhiteSpace(name))
+        throw new ArgumentException("Наименование не может быть пустым.");
+    ...
+}
+
+public decimal TotalValue =&gt; Price * Quantity;            // вычисляемое свойство
+
+public bool Sell(int amount) { ... }                       // метод</code></pre>
+      </section>
+
+      <section id="s6">
+        <h2>6. Практический пример</h2>
+        <p>
+          Целостная программа: класс <code>Product</code>, конструктор с
+          проверками, свойства, методы и несколько объектов.
+        </p>
+        <pre><code>using System;
+using System.Globalization;
+
+namespace ProductApp
+{
+    public class Product
+    {
+        private int _quantity;
+
+        public Product(string name, decimal price, int quantity)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Наименование не может быть пустым.");
+            if (price &lt; 0)
+                throw new ArgumentException("Цена не может быть отрицательной.");
+            if (quantity &lt; 0)
+                throw new ArgumentException("Количество не может быть отрицательным.");
+
+            Name = name.Trim();
+            Price = price;
+            _quantity = quantity;
+        }
+
+        public string Name { get; }
+        public decimal Price { get; }
+        public int Quantity =&gt; _quantity;
+        public decimal TotalValue =&gt; Price * _quantity;
+
+        public void Receive(int amount)
+        {
+            if (amount &lt;= 0)
+                throw new ArgumentException("Количество поступления должно быть положительным.");
+            _quantity += amount;
+        }
+
+        public bool Sell(int amount)
+        {
+            if (amount &lt;= 0 || amount &gt; _quantity)
+                return false;
+            _quantity -= amount;
+            return true;
+        }
+
+        public override string ToString() =&gt;
+            $"{Name}: цена {Price:F2}, остаток {Quantity}, стоимость запаса {TotalValue:F2}";
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
+            var laptop = new Product("Ноутбук", 450000m, 5);
+            var mouse = new Product("Мышь", 7500m, 20);
+            var keyboard = new Product("Клавиатура", 15000m, 0);
+
+            Console.WriteLine("Продажа 2 ноутбуков: " + (laptop.Sell(2) ? "успешно" : "отказ"));
+            Console.WriteLine("Продажа 25 мышей: " + (mouse.Sell(25) ? "успешно" : "отказ"));
+            keyboard.Receive(10);
+            Console.WriteLine("Поступление 10 клавиатур: выполнено");
+
+            try
+            {
+                var bad = new Product("", 100m, 1);
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine("Ошибка: " + ex.Message);
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Итоговое состояние:");
+            Console.WriteLine(laptop);
+            Console.WriteLine(mouse);
+            Console.WriteLine(keyboard);
+        }
+    }
+}</code></pre>
+        <h3>Ожидаемый результат</h3>
+        <pre><code>Продажа 2 ноутбуков: успешно
+Продажа 25 мышей: отказ
+Поступление 10 клавиатур: выполнено
+Ошибка: Наименование не может быть пустым.
+
+Итоговое состояние:
+Ноутбук: цена 450000.00, остаток 3, стоимость запаса 1350000.00
+Мышь: цена 7500.00, остаток 20, стоимость запаса 150000.00
+Клавиатура: цена 15000.00, остаток 10, стоимость запаса 150000.00</code></pre>
+
+        <h3>Обоснование выбора</h3>
+        <ul>
+          <li>
+            <b>Типы данных:</b> <code>decimal</code> для цены, потому что он
+            точен в десятичных расчётах, а <code>double</code> даёт ошибки
+            округления в деньгах. <code>int</code> для количества, потому что
+            штуки целые. <code>string</code> для наименования.
+          </li>
+          <li>
+            <b>Модификаторы доступа:</b> поле <code>_quantity</code> является
+            <code>private</code>, и изменить остаток можно только через
+            <code>Receive</code> и <code>Sell</code>, которые проверяют правила.
+            Свойства <code>Name</code> и <code>Price</code> доступны только для
+            чтения (нет <code>set</code>), а класс и его члены, нужные снаружи,
+            <code>public</code>.
+          </li>
+          <li>
+            <b>Условия проверки:</b> пустое или состоящее из пробелов
+            наименование отклоняется через <code>IsNullOrWhiteSpace</code>. Цена
+            и количество не могут быть &lt; 0, а ноль допустим (бесплатный
+            товар, пустой склад). Продажа допустима только при
+            <code>amount &gt; 0</code> и <code>amount &lt;= остаток</code>,
+            иначе остаток не изменяется и возвращается <code>false</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="s7">
+        <h2>7. Самопроверка</h2>
+        <p>
+          Выберите вариант ответа. Кнопка «Показать ответ» раскрывает правильный
+          вариант.
+        </p>
+        <div id="quiz"></div>
+        <div id="score" class="note">Результат: 0 из 5</div>
+      </section>
+
+      <section id="s8">
+        <h2>8. Ответы на контрольные вопросы</h2>
+        <details>
+          <summary>
+            1. Каково назначение пространств имён, классов и метода Main?
+          </summary>
+          <p>
+            Пространства имён группируют типы и исключают конфликты имён. Классы
+            объединяют данные и поведение. <code>Main</code> является точкой
+            входа, откуда начинается выполнение программы.
+          </p>
+        </details>
+        <details>
+          <summary>2. В чём заключается статическая типизация C#?</summary>
+          <p>
+            Тип каждой переменной и выражения определяется на этапе компиляции.
+            Ошибки несовместимости типов обнаруживаются до запуска, а тип
+            переменной после объявления не меняется.
+          </p>
+        </details>
+        <details>
+          <summary>3. Чем различаются значимые и ссылочные типы?</summary>
+          <p>
+            Значимые (<code>int</code>, <code>double</code>, <code>bool</code>,
+            <code>struct</code>) хранят само значение, и при присваивании
+            копируется значение. Ссылочные (<code>string</code>, классы,
+            массивы) хранят ссылку на объект в куче, и при присваивании
+            копируется ссылка, так что две переменные могут указывать на один
+            объект.
+          </p>
+        </details>
+        <details>
+          <summary>
+            4. Почему использование var не отменяет статическую типизацию?
+          </summary>
+          <p>
+            Компилятор выводит тип из правой части при компиляции. После этого
+            тип фиксирован: <code>var x = 5;</code> означает
+            <code>int x = 5;</code>, и записать в <code>x</code> строку уже
+            нельзя.
+          </p>
+        </details>
+        <details>
+          <summary>
+            5. Чем отличаются неявное преобразование, явное приведение и разбор
+            строки?
+          </summary>
+          <p>
+            Неявное выполняется автоматически без потери данных (<code
+              >int</code
+            >
+            → <code>double</code>). Явное приведение пишется вручную и может
+            потерять данные: <code>(int)3.9</code> даёт 3. Разбор строки
+            превращает текст в число через <code>int.Parse</code> или
+            <code>int.TryParse</code>, и текст может оказаться некорректным.
+          </p>
+        </details>
+        <details>
+          <summary>
+            6. При каких условиях оператор / выполняет целочисленное деление?
+          </summary>
+          <p>
+            Когда оба операнда целые: <code>17 / 5</code> даёт 3. Чтобы получить
+            вещественный результат, нужно сделать хотя бы один операнд
+            вещественным: <code>17.0 / 5</code> или
+            <code>(double)17 / 5</code> даёт 3.4.
+          </p>
+        </details>
+        <details>
+          <summary>
+            7. Как действует сокращённое вычисление логических выражений?
+          </summary>
+          <p>
+            В <code>a &amp;&amp; b</code> правая часть не вычисляется, если
+            <code>a</code> ложно. В <code>a || b</code> она не вычисляется, если
+            <code>a</code> истинно. Это экономит вычисления и защищает от
+            ошибок, например <code>x != null &amp;&amp; x.Length &gt; 0</code>.
+          </p>
+        </details>
+        <details>
+          <summary>8. Как связаны понятия класса, объекта и ссылки?</summary>
+          <p>
+            Класс является описанием типа. Объект является экземпляром,
+            созданным через <code>new</code>. Ссылка является переменной,
+            которая указывает на объект: переменных-ссылок может быть несколько,
+            а объект один.
+          </p>
+        </details>
+        <details>
+          <summary>
+            9. Каким образом инкапсуляция способствует сохранению корректного
+            состояния?
+          </summary>
+          <p>
+            Данные скрываются (<code>private</code>), и изменить их можно только
+            через методы и свойства с проверками. Объект не может оказаться в
+            недопустимом состоянии, например с отрицательным остатком.
+          </p>
+        </details>
+        <details>
+          <summary>
+            10. Каково назначение конструктора и перегрузки конструкторов?
+          </summary>
+          <p>
+            Конструктор задаёт начальное состояние и проверяет входные данные.
+            Перегрузка позволяет создавать объект разными наборами параметров,
+            например с количеством или без него.
+          </p>
+        </details>
+        <details>
+          <summary>11. Чем свойства отличаются от полей?</summary>
+          <p>
+            Поле является переменной внутри класса. Свойство является парой
+            методов get/set с синтаксисом поля, где можно добавить проверку,
+            сделать значение только для чтения или вычисляемым. Через свойство
+            можно менять реализацию, не ломая внешний код.
+          </p>
+        </details>
+        <details>
+          <summary>
+            12. В чём различие между методами экземпляра и статическими
+            методами?
+          </summary>
+          <p>
+            Метод экземпляра вызывается у объекта (<code>laptop.Sell(2)</code>)
+            и работает с его данными. Статический метод принадлежит классу
+            (<code>Math.Sqrt(9)</code>), вызывается по имени класса и не имеет
+            доступа к данным конкретного объекта.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer>© 2026 Ержанов Мейрам, группа 25-16 · Учебная работа по ООП</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
